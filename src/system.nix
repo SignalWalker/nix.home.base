@@ -1,24 +1,24 @@
-inputs @ {
+inputs@{
   config,
   osConfig,
   pkgs,
   lib,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
+let
   xdg = config.xdg;
   name = "hm-wipe-history";
-in {
+in
+{
   imports = lib.listFilePaths ./system;
   config = {
     systemd.user.timers.${name} = {
       Unit = {
         Description = "Periodically wipe old home-manager generations";
-        PartOf = ["default.target"];
+        PartOf = [ "default.target" ];
       };
       Install = {
-        WantedBy = ["default.target"];
+        WantedBy = [ "default.target" ];
       };
       Timer = {
         OnCalendar = "daily";

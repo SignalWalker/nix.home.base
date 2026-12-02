@@ -5,21 +5,17 @@
   lib,
   ...
 }:
-with builtins; let
-  std = pkgs.lib;
-  gnupg = osConfig.programs.gnupg or {};
+let
+  gnupg = osConfig.programs.gnupg or { };
   agentEnabled = gnupg.agent.enable or false;
   dirmngrEnabled = gnupg.dirmngr.enable or false;
-in {
-  options = with lib; {};
-  disabledModules = [];
-  imports = [];
+in
+{
   config = lib.mkMerge [
     (lib.mkIf agentEnabled {
       home.file = {
         ".gnupg/gpg.conf" = {
-          text = ''
-          '';
+          text = "";
         };
       };
     })
@@ -33,5 +29,5 @@ in {
       };
     })
   ];
-  meta = {};
+  meta = { };
 }

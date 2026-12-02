@@ -18,6 +18,9 @@ in
     home.packages = [
       pkgs.httm
       pkgs.trashy
+
+      # ls replacement
+      pkgs.lr
     ];
 
     programs.fd = {
@@ -31,81 +34,15 @@ in
       ];
     };
 
-    home.shellAliases = {
-      ls = "eza";
-      ll = "eza --long";
-      lt = "eza --tree";
-      la = "eza --all";
-      lla = "eza --long --all";
-      lg = "eza --long --git";
-      rt = "trashy put";
-    };
-
-    programs.eza = {
-      enable = true;
-      enableBashIntegration = true;
-      enableFishIntegration = fish.enable;
-      enableZshIntegration = zsh.enable;
-      enableIonIntegration = ion.enable;
-      enableNushellIntegration = nu.enable;
-      git = false;
-      icons = "auto";
-      extraOptions = [
-        "--sort=extension"
-        "--group-directories-first"
-        "--hyperlink"
-        # long view
-        "--header"
-        "--smart-group"
-        "--mounts"
-        "--time-style=+%Y-%m-%d %H:%M"
-        "--git-repos-no-status"
-      ];
-    };
-
-    programs.lsd = {
-      enable = true;
-      enableZshIntegration = false;
-      enableFishIntegration = false;
-      enableBashIntegration = false;
-      # package = pkgs.lsd;
-      settings = {
-        classic = false;
-        blocks = [
-          "permission"
-          "user"
-          "group"
-          "context"
-          "size"
-          "date"
-          "name"
-        ];
-        color = {
-          when = "auto";
-          theme = "default";
-        };
-        date = "+%Y-%m-%d %H:%M:%S";
-        icons = {
-          when = "auto";
-          theme = "fancy";
-          separator = " ";
-        };
-        indicators = true;
-        sorting = {
-          column = "extension";
-          dir-grouping = "first";
-        };
-        no-symlink = false;
-        hyperlink = "auto";
+    home.shellAliases =
+      let
+        lr = "lr -G1 -o t";
+      in
+      {
+        ls = lr;
+        ll = "${lr} -l";
+        rt = "trashy put";
       };
-    };
-
-    programs.zellij = {
-      enable = false;
-      # enableBashIntegration = true;
-      # enableFishIntegration = fish.enable;
-      # enableZshIntegration = zsh.enable;
-    };
 
     programs.zoxide = {
       enable = true;

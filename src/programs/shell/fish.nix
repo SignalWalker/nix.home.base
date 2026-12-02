@@ -5,8 +5,8 @@
   lib,
   ...
 }:
-with builtins;
 let
+  inherit (builtins) attrNames foldl';
   fish = config.programs.fish;
 in
 {

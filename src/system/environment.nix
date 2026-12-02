@@ -3,7 +3,6 @@
   pkgs,
   ...
 }:
-with builtins;
 {
   config = {
     home.sessionPath = [ ];

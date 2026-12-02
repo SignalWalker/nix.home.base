@@ -13,8 +13,8 @@ let
 in
 {
   options.xdg =
-    with lib;
     let
+      inherit (lib) mkOption;
       fileType = config.lib.hm.types.file;
     in
     {

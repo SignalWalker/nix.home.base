@@ -1,4 +1,6 @@
-with builtins;
+let
+  inherit (builtins) readDir foldl' attrNames;
+in
 {
 
   listFilePaths =
