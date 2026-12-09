@@ -46,7 +46,7 @@
         }
       ];
       historySubstringSearch = {
-        enable = !config.programs.atuin.enable;
+        enable = true;
         searchUpKey = [
           "$${terminfo[kcuu1]}"
         ];

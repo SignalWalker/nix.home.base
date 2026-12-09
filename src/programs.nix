@@ -22,10 +22,6 @@
       pkgs.unar
     ];
 
-    programs.btop = {
-      enable = true;
-    };
-
     # programs.bottom = {
     #   enable = true;
     #   settings = {
