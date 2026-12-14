@@ -10,16 +10,6 @@
       # system
       pkgs.procs
       pkgs.dust
-      pkgs.calc
-      pkgs.killall
-      # archives
-      (pkgs.ouch.override {
-        enableUnfree = true; # rar support
-      })
-      pkgs.p7zip-rar
-      pkgs.unzip
-      pkgs.unrar
-      pkgs.unar
     ];
 
     # programs.bottom = {
